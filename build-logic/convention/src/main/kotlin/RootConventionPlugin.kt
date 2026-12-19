@@ -45,6 +45,7 @@ class RootConventionPlugin : Plugin<Project> {
                 targets = listOf(
                     "*.editorconfig",
                     "*.gitignore",
+                    "*.json",
                     "*.properties",
                     ".run/*.xml",
                     "app/iosApp/Configuration/*.xcconfig",

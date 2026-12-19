@@ -1,0 +1,14 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "branchPrefix": "dependency/",
+    "extends": [
+        "config:best-practices"
+    ],
+    "labels": [
+        "pull request: dependency"
+    ],
+    "minimumReleaseAge": "7 days",
+    "reviewers": [
+        "NiklasBednarczyk"
+    ]
+}
