@@ -16,7 +16,7 @@ jobs:
     runs-on: macos-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Run detekt and merge reports
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Check spotless
@@ -45,14 +45,14 @@ jobs:
     - code-quality-spotless
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Run unit tests
       run: ./gradlew desktopTest
     - name: Upload test reports
       if: always()
-      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
       with:
         name: test-reports
         path: '**/build/reports/tests/'
@@ -62,7 +62,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Build Android debug APK
@@ -73,7 +73,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Build Linux DEB
@@ -84,7 +84,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Build macOS DMG
@@ -95,9 +95,9 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@4d9f0ba0025fe599b4ebab900eb7f3a1d93ef4c2 # v5.0.0
+      uses: gradle/actions/setup-gradle@4d9f0ba0025fe599b4ebab900eb7f3a1d93ef4c2
     - name: Build Windows MSI
       run: ./gradlew :app:desktopApp:packageMsi
   build-ios:
@@ -106,7 +106,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Set Xcode version
@@ -127,7 +127,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Build Wasm distribution
@@ -138,7 +138,7 @@ jobs:
     needs: test
     steps:
     - name: Checkout
-      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
     - name: Gradle setup
       uses: ./.github/actions/gradle-setup
     - name: Build Wasm distribution
