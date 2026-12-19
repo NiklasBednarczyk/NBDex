@@ -28,9 +28,7 @@ kotlin {
 
             implementation(projects.persistence.pokedex.impl)
 
-            implementation(
-                npm("sqlite-wasm-worker", layout.projectDirectory.dir("worker").asFile),
-            )
+            npm("sqlite-wasm-worker", layout.projectDirectory.dir("worker").asFile)
         }
         wasmJsMain.dependencies {
             implementation(libs.kotlinx.browser)
