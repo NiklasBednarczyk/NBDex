@@ -2,13 +2,9 @@ config:
   validation: true
   warningsAsErrors: true
   checkExhaustiveness: true
-processors:
-  active: true
 console-reports:
   active: true
   exclude:
-  - ProjectStatisticsReport
-  - ComplexityReport
   - NotificationReport
   - IssuesReport
   - FileBasedIssuesReport
@@ -76,10 +72,6 @@ complexity:
     - kotlinx.coroutines.flow.combine
   NestedBlockDepth:
     active: true
-  NestedScopeFunctions:
-    active: true
-  ReplaceSafeCallChainWithRun:
-    active: false
   StringLiteralDuplication:
     active: false
   TooManyFunctions:
@@ -94,6 +86,8 @@ coroutines:
     active: true
     excludes:
     - '**/core/common/dispatchers/**'
+  MissingStackTraceRecoverable:
+    active: true
   RedundantSuspendModifier:
     active: true
   SleepInsteadOfDelay:
@@ -224,18 +218,13 @@ naming:
     active: true
 performance:
   active: true
-  ArrayPrimitive:
-    active: true
-  CouldBeSequence:
-    active: true
-    allowedOperations: 1
-  ForEachOnRange:
-    active: true
   SpreadOperator:
     active: true
   UnnecessaryInitOnArray:
     active: true
   UnnecessaryPartOfBinaryExpression:
+    active: true
+  UnnecessarySubjectlessWhen:
     active: true
   UnnecessaryTemporaryInstantiation:
     active: true
@@ -249,13 +238,7 @@ potential-bugs:
     active: true
   CastToNullableType:
     active: true
-  CharArrayToStringCall:
-    active: true
   Deprecation:
-    active: true
-  DontDowncastCollectionTypes:
-    active: true
-  DoubleMutabilityForCollection:
     active: true
   ElseCaseInsteadOfExhaustiveWhen:
     active: true
@@ -263,11 +246,15 @@ potential-bugs:
     active: true
   EqualsWithHashCodeExist:
     active: true
+  EqualsWithHashCodeUseSameFields:
+    active: true
   ExitOutsideMain:
     active: true
   ExplicitGarbageCollectionCall:
     active: true
   HasPlatformType:
+    active: true
+  IgnoredJavaDefaultMethod:
     active: true
   IgnoredReturnValue:
     active: true
@@ -277,20 +264,12 @@ potential-bugs:
     active: true
   InvalidRange:
     active: true
-  IteratorHasNextCallsNextMethod:
-    active: true
-  IteratorNotThrowingNoSuchElementException:
-    active: true
   LateinitUsage:
-    active: true
-  MapGetWithNotNullAssertionOperator:
     active: true
   MissingPackageDeclaration:
     active: true
   MissingSuperCall:
     active: true
-  MissingUseCall:
-    active: false
   NullCheckOnMutableProperty:
     active: true
   NullableToStringCall:
@@ -323,13 +302,82 @@ potential-bugs:
     active: true
   WrongEqualsTypeParameter:
     active: true
+standard-library:
+  active: true
+  AlsoCouldBeApply:
+    active: true
+  ArrayPrimitive:
+    active: true
+  CharArrayToStringCall:
+    active: true
+  CouldBeSequence:
+    active: true
+    allowedOperations: 1
+  DontDowncastCollectionTypes:
+    active: true
+  DoubleMutabilityForCollection:
+    active: true
+  ForEachOnRange:
+    active: true
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  MissingUseCall:
+    active: false
+  MultilineRawStringIndentation:
+    active: true
+  NestedScopeFunctions:
+    active: true
+  RedundantHigherOrderMapUsage:
+    active: true
+  ReplaceSafeCallChainWithRun:
+    active: false
+  TrimMultilineRawString:
+    active: true
+  UnnecessaryAny:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryReversed:
+    active: true
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: true
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: true
+  UselessCallOnNotNull:
+    active: true
 style:
   active: true
   AbstractClassCanBeConcreteClass:
     active: true
   AbstractClassCanBeInterface:
     active: true
-  AlsoCouldBeApply:
+  AvoidDollarLiteralInterpolation:
     active: true
   BracesOnIfStatements:
     active: true
@@ -340,6 +388,8 @@ style:
   CascadingCallWrapping:
     active: true
   ClassOrdering:
+    active: true
+  CollapseAnnotationUseSiteTargets:
     active: true
   CollapsibleIfStatements:
     active: true
@@ -379,6 +429,8 @@ style:
     - org.jetbrains.compose.resources.stringResource
   ForbiddenOptIn:
     active: true
+  ForbiddenSuperclass:
+    active: true
   ForbiddenSuppress:
     active: true
   ForbiddenVoid:
@@ -402,8 +454,6 @@ style:
     active: true
   MultilineLambdaItParameter:
     active: true
-  MultilineRawStringIndentation:
-    active: true
   NestedClassesVisibility:
     active: true
   NewLineAtEndOfFile:
@@ -413,6 +463,8 @@ style:
   NullableBooleanCheck:
     active: true
   ObjectLiteralToLambda:
+    active: true
+  OneTopLevelClassOrObjectPerFile:
     active: true
   OptionalAbstractKeyword:
     active: true
@@ -424,9 +476,9 @@ style:
     active: true
   RedundantConstructorKeyword:
     active: true
-  RedundantExplicitType:
+  RedundantExplicitOperatorCall:
     active: true
-  RedundantHigherOrderMapUsage:
+  RedundantExplicitType:
     active: true
   RedundantVisibilityModifier:
     active: true
@@ -446,19 +498,15 @@ style:
     active: true
   TrailingWhitespace:
     active: true
-  TrimMultilineRawString:
-    active: true
   UnderscoresInNumericLiterals:
-    active: true
-  UnnecessaryAny:
-    active: true
-  UnnecessaryApply:
     active: true
   UnnecessaryBackticks:
     active: true
   UnnecessaryBracesAroundTrailingLambda:
     active: true
-  UnnecessaryFilter:
+  UnnecessaryChainedSafeCall:
+    active: true
+  UnnecessaryCompanionObjectAccess:
     active: true
   UnnecessaryFullyQualifiedName:
     active: true
@@ -466,11 +514,7 @@ style:
     active: true
   UnnecessaryInnerClass:
     active: true
-  UnnecessaryLet:
-    active: true
   UnnecessaryParentheses:
-    active: true
-  UnnecessaryReversed:
     active: true
   UnusedImport:
     active: true
@@ -486,128 +530,15 @@ style:
     active: true
   UnusedVariable:
     active: true
-  UseAnyOrNoneInsteadOfFind:
-    active: true
   UseArrayLiteralsInAnnotations:
-    active: true
-  UseCheckNotNull:
-    active: true
-  UseCheckOrError:
     active: true
   UseDataClass:
     active: true
-  UseEmptyCounterpart:
-    active: true
-  UseIfEmptyOrIfBlank:
-    active: true
   UseIfInsteadOfWhen:
-    active: true
-  UseIsNullOrEmpty:
-    active: true
-  UseLet:
-    active: true
-  UseOrEmpty:
-    active: true
-  UseRequire:
-    active: true
-  UseRequireNotNull:
-    active: true
-  UseSumOfInsteadOfFlatMapSize:
-    active: true
-  UselessCallOnNotNull:
     active: true
   UtilityClassWithPublicConstructor:
     active: true
   VarCouldBeVal:
     active: true
   WildcardImport:
-    active: true
-Compose:
-  ComposableAnnotationNaming:
-    active: true
-  ComposableNaming:
-    active: true
-  ComposableNestingDepth:
-    active: true
-  ComposableParamOrder:
-    active: true
-  CompositionLocalAllowlist:
-    active: true
-    allowedCompositionLocals:
-    - LocalDexDimensions
-    - LocalDexExtendedColors
-    - LocalDexIsDarkTheme
-    - LocalDexIsSinglePane
-  CompositionLocalNaming:
-    active: true
-  ContentEmitterReturningValues:
-    active: true
-  ContentTrailingLambda:
-    active: true
-  ContentSlotReused:
-    active: true
-  DefaultsVisibility:
-    active: true
-  InvalidReadOnlyComposable:
-    active: true
-  LambdaParameterEventTrailing:
-    active: true
-  LambdaParameterInRestartableEffect:
-    active: true
-  Material2:
-    active: true
-  MissingNonRestartableComposable:
-    active: true
-  MissingReadOnlyComposable:
-    active: true
-  ModifierClickableOrder:
-    active: true
-  ModifierComposed:
-    active: true
-  ModifierMissing:
-    active: true
-    checkModifiersForVisibility: all
-  ModifierNaming:
-    active: true
-  ModifierNotUsedAtRoot:
-    active: true
-  ModifierReused:
-    active: true
-  ModifierWithoutDefault:
-    active: true
-  MultipleEmitters:
-    active: true
-  MutableParams:
-    active: true
-  MutableStateAutoboxing:
-    active: true
-  MutableStateParam:
-    active: true
-  ParameterNaming:
-    active: true
-  PreviewAnnotationNaming:
-    active: true
-  PreviewNaming:
-    active: true
-  PreviewPublic:
-    active: true
-  RememberContentMissing:
-    active: true
-  RememberMissing:
-    active: true
-  StaleRememberUpdatedStateInRemember:
-    active: true
-  StateParam:
-    active: true
-  UnnecessaryComposable:
-    active: true
-  UnnecessaryLaunchedEffect:
-    active: true
-  UnstableCollections:
-    active: true
-  VarsWithoutStateBacking:
-    active: true
-  ViewModelForwarding:
-    active: true
-  ViewModelInjection:
     active: true
