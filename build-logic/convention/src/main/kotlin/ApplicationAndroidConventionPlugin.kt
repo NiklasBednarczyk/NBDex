@@ -31,7 +31,9 @@ class ApplicationAndroidConventionPlugin : Plugin<Project> {
 
                 minSdk = DexAndroidSdk.MIN
                 targetSdk = DexAndroidSdk.TARGET
-                compileSdk = DexAndroidSdk.COMPILE
+                compileSdk {
+                    version = release(DexAndroidSdk.COMPILE_MAJOR) { minorApiLevel = DexAndroidSdk.COMPILE_MINOR }
+                }
             }
             compileOptions {
                 sourceCompatibility = DexJava.javaVersion

@@ -49,8 +49,9 @@ class AndroidKotlinMultiplatformLibraryConventionPlugin : Plugin<Project> {
                 namespace = modulePackageName
 
                 minSdk = DexAndroidSdk.MIN
-                compileSdk = DexAndroidSdk.COMPILE
-
+                compileSdk {
+                    version = release(DexAndroidSdk.COMPILE_MAJOR) { minorApiLevel = DexAndroidSdk.COMPILE_MINOR }
+                }
                 androidResources {
                     enable = true
                 }
