@@ -34,10 +34,5 @@ class DependencyDetektConventionPlugin : Plugin<Project> {
                 sarif.required.set(true)
             }
         }
-
-        dependencies {
-            // TODO NOW UNCOMMENT
-//            add("detektPlugins", libs.getLibrary("compose-rules-detekt"))
-        }
     }
 }
