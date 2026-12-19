@@ -2,13 +2,9 @@ config:
   validation: true
   warningsAsErrors: true
   checkExhaustiveness: true
-processors:
-  active: true
 console-reports:
   active: true
   exclude:
-  - ProjectStatisticsReport
-  - ComplexityReport
   - NotificationReport
   - IssuesReport
   - FileBasedIssuesReport
@@ -76,10 +72,6 @@ complexity:
     - kotlinx.coroutines.flow.combine
   NestedBlockDepth:
     active: true
-  NestedScopeFunctions:
-    active: true
-  ReplaceSafeCallChainWithRun:
-    active: false
   StringLiteralDuplication:
     active: false
   TooManyFunctions:
@@ -224,13 +216,6 @@ naming:
     active: true
 performance:
   active: true
-  ArrayPrimitive:
-    active: true
-  CouldBeSequence:
-    active: true
-    allowedOperations: 1
-  ForEachOnRange:
-    active: true
   SpreadOperator:
     active: true
   UnnecessaryInitOnArray:
@@ -249,13 +234,7 @@ potential-bugs:
     active: true
   CastToNullableType:
     active: true
-  CharArrayToStringCall:
-    active: true
   Deprecation:
-    active: true
-  DontDowncastCollectionTypes:
-    active: true
-  DoubleMutabilityForCollection:
     active: true
   ElseCaseInsteadOfExhaustiveWhen:
     active: true
@@ -277,20 +256,12 @@ potential-bugs:
     active: true
   InvalidRange:
     active: true
-  IteratorHasNextCallsNextMethod:
-    active: true
-  IteratorNotThrowingNoSuchElementException:
-    active: true
   LateinitUsage:
-    active: true
-  MapGetWithNotNullAssertionOperator:
     active: true
   MissingPackageDeclaration:
     active: true
   MissingSuperCall:
     active: true
-  MissingUseCall:
-    active: false
   NullCheckOnMutableProperty:
     active: true
   NullableToStringCall:
@@ -323,13 +294,80 @@ potential-bugs:
     active: true
   WrongEqualsTypeParameter:
     active: true
+standard-library:
+  active: true
+  AlsoCouldBeApply:
+    active: true
+  ArrayPrimitive:
+    active: true
+  CharArrayToStringCall:
+    active: true
+  CouldBeSequence:
+    active: true
+    allowedOperations: 1
+  DontDowncastCollectionTypes:
+    active: true
+  DoubleMutabilityForCollection:
+    active: true
+  ForEachOnRange:
+    active: true
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  MissingUseCall:
+    active: false
+  MultilineRawStringIndentation:
+    active: true
+  NestedScopeFunctions:
+    active: true
+  RedundantHigherOrderMapUsage:
+    active: true
+  ReplaceSafeCallChainWithRun:
+    active: false
+  TrimMultilineRawString:
+    active: true
+  UnnecessaryAny:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryReversed:
+    active: true
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: true
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: true
+  UselessCallOnNotNull:
+    active: true
 style:
   active: true
   AbstractClassCanBeConcreteClass:
     active: true
   AbstractClassCanBeInterface:
-    active: true
-  AlsoCouldBeApply:
     active: true
   BracesOnIfStatements:
     active: true
@@ -402,8 +440,6 @@ style:
     active: true
   MultilineLambdaItParameter:
     active: true
-  MultilineRawStringIndentation:
-    active: true
   NestedClassesVisibility:
     active: true
   NewLineAtEndOfFile:
@@ -426,8 +462,6 @@ style:
     active: true
   RedundantExplicitType:
     active: true
-  RedundantHigherOrderMapUsage:
-    active: true
   RedundantVisibilityModifier:
     active: true
   ReturnCount:
@@ -446,19 +480,11 @@ style:
     active: true
   TrailingWhitespace:
     active: true
-  TrimMultilineRawString:
-    active: true
   UnderscoresInNumericLiterals:
-    active: true
-  UnnecessaryAny:
-    active: true
-  UnnecessaryApply:
     active: true
   UnnecessaryBackticks:
     active: true
   UnnecessaryBracesAroundTrailingLambda:
-    active: true
-  UnnecessaryFilter:
     active: true
   UnnecessaryFullyQualifiedName:
     active: true
@@ -466,11 +492,7 @@ style:
     active: true
   UnnecessaryInnerClass:
     active: true
-  UnnecessaryLet:
-    active: true
   UnnecessaryParentheses:
-    active: true
-  UnnecessaryReversed:
     active: true
   UnusedImport:
     active: true
@@ -486,35 +508,11 @@ style:
     active: true
   UnusedVariable:
     active: true
-  UseAnyOrNoneInsteadOfFind:
-    active: true
   UseArrayLiteralsInAnnotations:
-    active: true
-  UseCheckNotNull:
-    active: true
-  UseCheckOrError:
     active: true
   UseDataClass:
     active: true
-  UseEmptyCounterpart:
-    active: true
-  UseIfEmptyOrIfBlank:
-    active: true
   UseIfInsteadOfWhen:
-    active: true
-  UseIsNullOrEmpty:
-    active: true
-  UseLet:
-    active: true
-  UseOrEmpty:
-    active: true
-  UseRequire:
-    active: true
-  UseRequireNotNull:
-    active: true
-  UseSumOfInsteadOfFlatMapSize:
-    active: true
-  UselessCallOnNotNull:
     active: true
   UtilityClassWithPublicConstructor:
     active: true
