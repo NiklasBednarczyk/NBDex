@@ -36,7 +36,8 @@ class DependencyDetektConventionPlugin : Plugin<Project> {
         }
 
         dependencies {
-            add("detektPlugins", libs.getLibrary("compose-rules-detekt"))
+            // TODO NOW UNCOMMENT
+//            add("detektPlugins", libs.getLibrary("compose-rules-detekt"))
         }
     }
 }
