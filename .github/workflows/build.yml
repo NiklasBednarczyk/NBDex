@@ -1,0 +1,145 @@
+name: Build
+"on":
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+  workflow_dispatch: null
+env:
+  GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4096M -Dorg.gradle.daemon=false -Dorg.gradle.parallel=true
+    -Dorg.gradle.caching=true
+jobs:
+  code-quality-detekt:
+    name: Code quality detekt
+    runs-on: macos-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Run detekt and merge reports
+      if: always()
+      run: ./gradlew detektReportMerge --continue
+    - name: Upload detekt report
+      if: always()
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: build/reports/detekt/detekt.sarif
+  code-quality-spotless:
+    name: Code quality spotless
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Check spotless
+      run: ./gradlew spotlessCheck --continue
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs:
+    - code-quality-detekt
+    - code-quality-spotless
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Run unit tests
+      run: ./gradlew desktopTest
+    - name: Upload test reports
+      if: always()
+      uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      with:
+        name: test-reports
+        path: '**/build/reports/tests/'
+  build-android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Build Android debug APK
+      run: ./gradlew :app:androidApp:assembleDebug
+  build-desktop-linux:
+    name: Build Desktop Linux
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Build Linux DEB
+      run: ./gradlew :app:desktopApp:packageDeb
+  build-desktop-macos:
+    name: Build Desktop macOS
+    runs-on: macos-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Build macOS DMG
+      run: ./gradlew :app:desktopApp:packageDmg
+  build-desktop-windows:
+    name: Build Desktop Windows
+    runs-on: windows-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@4d9f0ba0025fe599b4ebab900eb7f3a1d93ef4c2
+    - name: Build Windows MSI
+      run: ./gradlew :app:desktopApp:packageMsi
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Set Xcode version
+      run: sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+    - name: Build iOS simulator app
+      run: |
+        xcodebuild build \
+        -project app/iosApp/iosApp.xcodeproj \
+        -configuration Debug \
+        -scheme app.iosApp \
+        -sdk iphonesimulator \
+        -arch arm64 \
+        -derivedDataPath ./build \
+        -verbose
+  build-web-js:
+    name: Build Web Js
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Build Wasm distribution
+      run: ./gradlew :app:webApp:jsBrowserDistribution
+  build-web-wasm:
+    name: Build Web Wasm
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+    - name: Checkout
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+    - name: Gradle setup
+      uses: ./.github/actions/gradle-setup
+    - name: Build Wasm distribution
+      run: ./gradlew :app:webApp:wasmJsBrowserDistribution
